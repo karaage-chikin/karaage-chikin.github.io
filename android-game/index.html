@@ -16,6 +16,25 @@ main{width:min(100% - 28px,620px);margin:auto;padding:26px 0 42px}.brand{display
 .steps{display:grid;gap:15px;margin-top:16px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 28px;height:28px;border-radius:9px;background:#293653;color:#c6ceff;display:grid;place-items:center;font-weight:800;font-size:12px}.step b{display:block;font-size:14px}.step span{display:block;color:var(--muted);font-size:12px}
 .notice{font-size:12px;color:var(--muted);margin:12px 2px 0}.warning{border-left:3px solid #e0b56a;padding:11px 12px;background:#241f17;border-radius:0 10px 10px 0;color:#e7d4b2;font-size:12px;margin-top:14px}.status{padding:10px 12px;background:#101a28;border:1px solid var(--line);border-radius:12px;font-size:13px;color:#d9e1ff}
 footer{text-align:center;color:#75829a;font-size:11px;padding:12px}a.inline{color:#bdc7ff}
+/* Landscape and narrow-screen layouts */
+@media (orientation:landscape) and (min-width:650px){
+ main{width:min(100% - 36px,1100px);padding:18px 0 28px}
+ .brand{margin-bottom:12px}.hero{margin:12px 0 16px}.hero h1{font-size:32px}
+ .card{padding:17px;margin:12px 0}
+ .steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:22px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:10px}.brand{margin-bottom:8px}.hero{margin:8px 0}
+ .hero h1{font-size:27px}.card{padding:14px;margin:9px 0}
+}
+.error-item{border:1px solid var(--line);background:#101a28;border-radius:13px;padding:13px;margin-top:10px}
+.error-item h3{font-size:14px;margin:0 0 5px;color:#ffb6ad}
+.error-item p{font-size:12px;color:var(--muted);margin:5px 0}
+.error-code{font:700 11px ui-monospace,monospace;color:#ffb6ad}
+.error-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.error-actions button{border:1px solid #435475;background:#24324a;color:#f3f6fc;border-radius:10px;padding:9px 11px;font:600 12px system-ui;cursor:pointer}
+.error-detail{display:none;margin-top:12px;border-left:3px solid #e07870;background:#24191d;padding:12px;border-radius:0 10px 10px 0;font-size:13px}
+.error-detail.show{display:block}
 </style>
 </head>
 <body>
@@ -49,6 +68,23 @@ footer{text-align:center;color:#75829a;font-size:11px;padding:12px}a.inline{colo
 </div>
 <p class="notice">APKは信頼できる配布元のものだけを使用してください。Google Playの認証や端末固有機能を必要とするゲームは動作しない場合があります。</p>
 </section>
+<section class="card" id="errorCenter">
+<h2>エラー診断</h2><p class="sub">起動やインストールに失敗した場合、近い症状を選ぶとエラー内容と対処法を表示します。</p>
+<div class="error-actions" role="group" aria-label="エラー症状">
+<button type="button" data-error="black">画面が真っ黒</button>
+<button type="button" data-error="stuck">起動途中で止まる</button>
+<button type="button" data-error="install">APKを入れられない</button>
+<button type="button" data-error="crash">ゲームが落ちる</button>
+<button type="button" data-error="other">その他・不明</button>
+</div>
+<div class="error-detail" id="errorDetail" aria-live="polite"></div>
+<p class="notice">注意：wasmdroidは別サイトのため、このページから外部側の内部エラーを自動取得できません。症状を選ぶと、対応するエラー表示をここに出します。</p>
+</section>
+<section class="card">
+<h2>横画面（ランドスケープ）</h2><p class="sub">スマホを横向きにすると、横画面用のレイアウトに切り替わります。</p>
+<ul><li>Androidスマホを横向きにしてからwasmdroidを起動してください。</li><li>Android実行画面も横向きにする場合は、wasmdroid側の画面設定を横長に変更してください。</li><li>画面回転がロックされている場合は、端末の自動回転を有効にしてください。</li></ul>
+<p class="notice">このページは横画面に対応します。Android内部の画面回転はwasmdroid側の設定・アプリの対応状況にも左右されます。</p>
+</section>
 <section class="card">
 <h2>困ったとき</h2>
 <p class="sub">起動できない場合は、表示されたエラー内容を確認します。</p>
@@ -67,6 +103,19 @@ const ua=navigator.userAgent||'';
 const isIPad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const isIOS=/iPhone|iPod/.test(ua);
 const isAndroid=/Android/i.test(ua);
+const errorDetail=document.getElementById('errorDetail');
+const errorMessages={
+ black:{code:'KG-ERR-001',title:'画面が真っ黒',cause:'WebGL2・JSPIなどのブラウザ機能が使えない、またはタブのメモリが不足している可能性があります。',fix:'AndroidスマホのChromeで開き直し、他のタブやアプリを閉じてください。端末がWebGL2に対応しているかも確認してください。'},
+ stuck:{code:'KG-ERR-002',title:'起動途中で停止',cause:'初回データのダウンロードが止まった、メモリが不足した、または通信が不安定な可能性があります。',fix:'Wi-Fiに接続し、空き容量とメモリを確保してください。少し待っても進まない場合は、ページを開き直して再試行してください。'},
+ install:{code:'KG-ERR-003',title:'APKをインストールできない',cause:'ファイル形式が非対応、APKが破損、またはARM64（arm64-v8a）に対応していない可能性があります。',fix:'APK/APKS/XAPK/APKM形式か確認し、配布元から再取得してください。アプリがARM64対応か確認してください。'},
+ crash:{code:'KG-ERR-004',title:'ゲームが起動後に終了する',cause:'ゲームが必要とするGPU機能、Google Playサービス、DRM、またはネットワーク機能に未対応の可能性があります。',fix:'別の軽いARM64アプリでAndroid環境自体が動くか確認してください。特定ゲームだけ落ちる場合は、そのゲーム固有の互換性問題の可能性があります。'},
+ other:{code:'KG-ERR-005',title:'原因を特定できない',cause:'このランチャーからwasmdroid内部のログや外部サイトのエラーを直接読み取ることはできません。',fix:'wasmdroid画面に表示されたエラー文を控え、公式のIssueページで同じ症状を確認してください。'}
+};
+document.querySelectorAll('[data-error]').forEach(button=>button.addEventListener('click',()=>{
+ const item=errorMessages[button.dataset.error];
+ errorDetail.innerHTML='<div class="error-code">'+item.code+'</div><strong>'+item.title+'</strong><p><b>考えられる原因：</b>'+item.cause+'</p><p><b>対処方法：</b>'+item.fix+'</p>';
+ errorDetail.classList.add('show');
+}));
 const status=document.getElementById('deviceStatus');
 const launch=document.getElementById('launch');
 if(isIPad||isIOS){
