@@ -13,7 +13,7 @@ https://karaage-chikin.github.io/android-game/
 - Android側でAPKを再選択してインストールする案内
 
 ## 重要な制限
-この試験版はwasmdroid公式環境を開くランチャーです。APKはこのページから自動転送せず、Android起動後にwasmdroidのAPK-Installから選びます。wasmdroid公式READMEの手順に従い、Android 15/16/17を選んでStartを押し、APKをドロップまたはファイル選択してインストールします。対応形式はAPK / APKS / XAPK / APKMです。
+この試験版はwasmdroid公式環境を開くランチャーです。エラー診断はユーザーが症状を選択すると対処法を表示します。外部サイトの内部エラーを自動取得する機能ではありません。APKはこのページから自動転送せず、Android起動後にwasmdroidのAPK-Installから選びます。wasmdroid公式READMEの手順に従い、Android 15/16/17を選んでStartを押し、APKをドロップまたはファイル選択してインストールします。対応形式はAPK / APKS / XAPK / APKMです。
 
 wasmdroidの公式READMEでは、PCのChrome/Edge/Firefox/Opera、AndroidスマートフォンのChromeが対象とされています。iPhone・iPadは未対応です。WebAssemblyのJSPI機能とWebGL2、約2.5〜2.8GB以上のタブメモリが必要で、ARM64アプリのみ対応します。iPadOS版ChromeもiPadOS上で動作するため、この未対応制限を回避できません。
 
