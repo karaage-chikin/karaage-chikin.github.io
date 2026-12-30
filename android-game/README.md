@@ -6,7 +6,7 @@
 
 https://karaage-chikin.github.io/android-game/
 
-## Prototype v0.4.0
+## Prototype v0.5.0
 
 - ブラウザ機能チェック：WebGL2、JSPI APIの存在、端末種別、取得可能な場合の端末メモリ情報
 - チェック結果をOK/注意として表示（実際の起動成功や空きメモリを保証するものではありません）
@@ -14,9 +14,9 @@ https://karaage-chikin.github.io/android-game/
 - APKの選択・自動転送・サーバー保管は行わず、wasmdroid側でファイルを選択する手順を案内
 - 7種類の症状に対応するエラーコード付き診断
 - 起動前チェックリスト、手順カード、FAQ、安全上の注意
-- ダーク/ライト表示切替、簡易英語表示切替、横画面・狭い画面対応
+- ダーク/ライト表示切替（設定を可能な範囲で保存）、横画面・狭い画面対応、モバイル向け固定起動リンク
 - キーボードフォーカス、スキップリンク、ライブリージョン、動きを減らす設定への配慮
-- canonical、description、OGP基本情報、Twitter Card、GitHub Issuesへの導線
+- canonical、description、OGP基本情報、Twitter Card、SVG favicon、GitHub Issue報告テンプレートへの導線\n- ブラウザ名・安全な接続・省データ設定などの補助情報表示、画面回転と発熱/通信量の注意
 
 ## 利用手順
 
@@ -56,4 +56,4 @@ https://karaage-chikin.github.io/android-game/
 
 ## License
 
-このランチャーのコードはMIT Licenseです。wasmdroid、Androidおよび関連コンポーネントは各プロジェクト・権利者のライセンスと条件に従います。
+このランチャーのコードはMIT Licenseです。wasmdroid、Androidおよび関連コンポーネントは各プロジェクト・権利者のライセンスと条件に従います。\n\n## v0.5.0で見送った項目\n\n- 実機でのゲーム互換性一覧・成功スクリーンショット：実機検証結果がない状態で掲載すると誤認を招くため未掲載です。\n- 初回ダウンロード量・所要時間の固定値：wasmdroidの版、選択OS、回線により変動するため目安の断定はしていません。\n- PWA/オフライン実行：Android環境本体をこの静的サイトがホストしないため、オフライン対応を装う実装はしていません。\n- CSP等のHTTPセキュリティヘッダー：GitHub Pagesでは任意のレスポンスヘッダーを設定できないため、meta設定だけで代替したとは主張しません。\n- 多言語切替：部分的な英語化は誤解を招くため、未完成の切替UIを削除しました。\n- 自動ログ収集・APK自動転送・iPadOS実行：外部サービス側の機能や別エンジンが必要なため未実装です。\n
