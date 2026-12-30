@@ -104,7 +104,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:17px 0;text-alig
 <p><a href="https://wasmdroid.dev/" target="_blank" rel="noopener noreferrer">wasmdroidを開く ↗</a></p>
 </section>
 </div>
-<div class="sticky-cta"><a class="btn" href="https://wasmdroid.dev/" target="_blank" rel="noopener noreferrer">wasmdroidを開く ↗</a></div>
+<div class="sticky-cta"><a class="btn" id="launchSticky" href="https://wasmdroid.dev/" target="_blank" rel="noopener noreferrer">wasmdroidを開く ↗</a></div>
 <footer><p><strong>Karaage Android Game · Prototype v0.5.0</strong></p><p>個人制作の非公式ランチャー · <a href="https://github.com/karaage-chikin/karaage-chikin.github.io" target="_blank" rel="noopener noreferrer">ソースコード・更新履歴</a></p><p>AndroidはGoogle LLCの商標です。各名称・ロゴの権利は各権利者に帰属します。</p></footer>
 </main>
 <script>
@@ -113,11 +113,11 @@ const ua=navigator.userAgent||'',ipad=/iPad/.test(ua)||(navigator.platform==='Ma
 const webgl=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2'));}catch{return false;}})();
 const jspi=!!(globalThis.WebAssembly&&'Suspending'in WebAssembly&&'promising'in WebAssembly);
 const memory=typeof navigator.deviceMemory==='number'?navigator.deviceMemory:null;
-const status=document.getElementById('deviceStatus'),checks=document.getElementById('checks'),launch=document.getElementById('launch');
+const status=document.getElementById('deviceStatus'),checks=document.getElementById('checks'),launch=document.getElementById('launch'),launchSticky=document.getElementById('launchSticky');
 const browser=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'その他';
 const entries=[['WebGL2',webgl?'対応':'非対応',webgl],['JSPI',jspi?'APIを検出':'未検出',jspi],['端末メモリ情報',memory===null?'取得不可':memory+'GB（概算値）',null],['ブラウザ',browser+'（'+(android?'Android':ipad||ios?'iOS':'その他')+'）',null],['安全な接続',isSecureContext?'HTTPS/安全なコンテキスト':'安全な接続ではない',isSecureContext],['省データ設定',navigator.connection?.saveData?'データセーバーON':'情報なし/通常',null]];
 checks.innerHTML=entries.map(([n,v,ok])=>'<div class="check '+(ok===true?'yes':ok===false?'no':'unknown')+'"><span aria-hidden="true">'+(ok===true?'✓':ok===false?'!':'?')+'</span> '+n+'：'+v+'</div>').join('');
-if(ipad||ios){status.textContent='iPhone・iPad：wasmdroidは現在未対応です。';launch.setAttribute('aria-disabled','true');launch.addEventListener('click',e=>e.preventDefault());}
+if(ipad||ios){status.textContent='iPhone・iPad：wasmdroidは現在未対応です。';launch.setAttribute('aria-disabled','true');launchSticky.setAttribute('aria-disabled','true');launch.addEventListener('click',e=>e.preventDefault());launchSticky.addEventListener('click',e=>e.preventDefault());}
 else if(!webgl||!jspi){status.textContent='必要なブラウザ機能をすべて検出できませんでした。対応ブラウザ・公式要件を確認してください。';}
 else if(!isSecureContext){status.textContent='安全な接続ではないため、一部機能が制限される可能性があります。HTTPSで開いてください。';}
 else{status.textContent='基本機能を検出しました。実際の起動・メモリ余力・ゲーム互換性は別途確認が必要です。';}
