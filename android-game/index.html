@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10131b">
+<meta name="theme-color" content="#10131b">\n<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2718%27 fill=%27%23596de0%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2740%27 font-family=%27Arial%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27white%27%3EK%3C/text%3E%3C/svg%3E">\n<meta property="og:site_name" content="Karaage Android Game">
 <meta name="description" content="Karaage Android Gameは、wasmdroidを使ってブラウザ上のAndroid環境でAPKを試すための非公式ランチャーです。対応環境、手順、エラー診断を確認できます。">
 <link rel="canonical" href="https://karaage-chikin.github.io/android-game/">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 a{color:var(--accent)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--warn);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:8px;background:var(--panel);padding:10px;z-index:10}.skip:focus{left:8px}
 main{width:min(100% - 28px,760px);margin:auto;padding:22px 0 40px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#aab6ff,#596de0);display:grid;place-items:center;color:#101426;font-weight:900;font-size:20px}.brand small{display:block;color:var(--muted);letter-spacing:.1em;font-size:10px}.brand strong{font-size:17px}
-.tools{display:flex;gap:7px}.tools button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font:600 12px system-ui;cursor:pointer}
+.tools{display:flex;gap:7px}.sticky-cta{display:none}.tools button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font:600 12px system-ui;cursor:pointer}
 .hero{margin:27px 0 20px}.eyebrow{color:var(--accent);font-size:12px;font-weight:700;letter-spacing:.13em}.hero h1{font-size:clamp(29px,7vw,44px);line-height:1.17;margin:9px 0 12px}.hero p{color:var(--muted);margin:0;max-width:650px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:19px;margin:14px 0;box-shadow:0 12px 34px #0002}.card h2{font-size:18px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 15px}
 .btn{display:block;text-align:center;text-decoration:none;width:100%;border:0;border-radius:13px;padding:14px 16px;font:700 15px system-ui;cursor:pointer;background:linear-gradient(135deg,#aab6ff,#7485f5);color:#101426;margin-top:14px;min-height:48px}.btn[aria-disabled=true]{opacity:.48;pointer-events:none}.btn.secondary{background:#28354d;color:#eef2ff;border:1px solid #3a4b6c}
@@ -30,7 +30,7 @@ main{width:min(100% - 28px,760px);margin:auto;padding:22px 0 40px}.top{display:f
 details{border-top:1px solid var(--line);padding:11px 0}details:first-of-type{margin-top:10px}summary{cursor:pointer;font-weight:650;font-size:13px}details p{font-size:12px;color:var(--muted);margin:8px 0 0}
 .checklist label{display:flex;gap:9px;align-items:flex-start;padding:7px 0;font-size:13px}.checklist input{width:18px;height:18px;accent-color:#7485f5;flex:none}
 footer{border-top:1px solid var(--line);margin-top:24px;padding:17px 0;text-align:center;color:var(--muted);font-size:11px}footer p{margin:5px}
-@media(max-width:480px){.grid,.checks{grid-template-columns:1fr}.card{padding:16px}.top{align-items:flex-start}.brand strong{font-size:15px}.tools{flex-direction:column}}
+@media(max-width:480px){.sticky-cta{display:block;position:sticky;bottom:10px;z-index:5;margin:14px 0 0;padding:0 2px}.sticky-cta a{box-shadow:0 8px 28px #0008}.grid,.checks{grid-template-columns:1fr}.card{padding:16px}.top{align-items:flex-start}.brand strong{font-size:15px}.tools{flex-direction:column}}
 @media(orientation:landscape) and (min-width:650px){main{width:min(100% - 36px,1100px);padding:18px 0 28px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.hero{margin:16px 0}.card{padding:17px;margin:10px 0}.steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}}
 @media(orientation:landscape) and (max-height:520px){main{padding-top:10px}.hero{margin:8px 0}.hero h1{font-size:27px}.card{padding:13px;margin:8px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -39,8 +39,8 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:17px 0;text-alig
 <body>
 <a class="skip" href="#main">メインコンテンツへ</a>
 <main id="main">
-<header class="top"><div class="brand"><div class="logo" aria-hidden="true">K</div><div><strong>Karaage Android Game</strong><small>UNOFFICIAL BROWSER ANDROID LAUNCHER</small></div></div><div class="tools"><button id="theme" type="button" aria-label="テーマを切り替える">テーマ</button><button id="lang" type="button" aria-label="言語を切り替える">EN</button></div></header>
-<section class="hero"><div class="eyebrow">BROWSER ANDROID LAB · PROTOTYPE v0.4.0</div><h1>Androidゲームを、<br>ブラウザで。</h1><p>wasmdroidを利用してブラウザ内のAndroid環境を起動し、対応するAPKを試すためのランチャーです。Androidのインストールや実行を保証するものではありません。</p></section>
+<header class="top"><div class="brand"><div class="logo" aria-hidden="true">K</div><div><strong>Karaage Android Game</strong><small>UNOFFICIAL BROWSER ANDROID LAUNCHER</small></div></div><div class="tools"><button id="theme" type="button" aria-label="テーマを切り替える">テーマ</button></div></header>
+<section class="hero"><div class="eyebrow">BROWSER ANDROID LAB · PROTOTYPE v0.5.0</div><h1>Androidゲームを、<br>ブラウザで。</h1><p>wasmdroidを利用してブラウザ内のAndroid環境を起動し、対応するAPKを試すためのランチャーです。Androidのインストールや実行を保証するものではありません。</p></section>
 <div class="layout">
 <section class="card">
 <h2>端末の対応状況</h2><p class="sub">このページで確認できるブラウザ機能を検査します。実際の空きメモリやwasmdroidの起動成功は判定できません。</p>
@@ -96,7 +96,7 @@ footer{border-top:1px solid var(--line);margin-top:24px;padding:17px 0;text-alig
 </section>
 <section class="card">
 <h2>フィードバック・公式情報</h2><p class="sub">不具合報告には端末名、OS、ブラウザ、症状、表示されたエラーコードを添えてください。個人情報や秘密情報は投稿しないでください。</p>
-<p><a href="https://github.com/karaage-chikin/karaage-chikin.github.io/issues" target="_blank" rel="noopener noreferrer">GitHubで不具合・改善案を報告 ↗</a></p>
+<p><a href="https://github.com/karaage-chikin/karaage-chikin.github.io/issues/new?title=Android%20Game%20%E5%8B%95%E4%BD%9C%E5%A0%B1%E5%91%8A&body=%E7%AB%AF%E6%9C%AB%E5%90%8D%3A%20%0AOS%3A%20%0A%E3%83%96%E3%83%A9%E3%82%A6%E3%82%B6%E3%81%A8%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%3A%20%0A%E7%97%87%E7%8A%B6%2F%E3%82%A8%E3%83%A9%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%89%3A%20%0A%E5%86%8D%E7%8F%BE%E6%89%8B%E9%A0%86%3A%20" target="_blank" rel="noopener noreferrer">動作報告テンプレート付きでGitHub Issueを作成 ↗</a></p>\n<p><a href="https://wasmdroid.dev/" target="_blank" rel="noopener noreferrer">wasmdroid公式サイト ↗</a> · <a href="https://github.com/Aditya1404Sal/wasmdroid#readme" target="_blank" rel="noopener noreferrer">公式README ↗</a></p>
 <p><a href="https://github.com/Aditya1404Sal/wasmdroid" target="_blank" rel="noopener noreferrer">wasmdroid公式README・Issue ↗</a></p>
 <p><a href="https://wasmdroid.dev/" target="_blank" rel="noopener noreferrer">wasmdroidを開く ↗</a></p>
 </section>
@@ -110,11 +110,11 @@ const webgl=(()=>{try{const c=document.createElement('canvas');return !!(c.getCo
 const jspi=!!(globalThis.WebAssembly&&'Suspending'in WebAssembly&&'promising'in WebAssembly);
 const memory=typeof navigator.deviceMemory==='number'?navigator.deviceMemory:null;
 const status=document.getElementById('deviceStatus'),checks=document.getElementById('checks'),launch=document.getElementById('launch');
-const entries=[['WebGL2',webgl?'対応':'非対応',webgl],['JSPI',jspi?'APIを検出':'未検出',jspi],['メモリ目安',memory===null?'取得不可':memory+'GB（端末公称値）',memory===null?null:memory>=4],['端末',ipad||ios?'iOS':android?'Android':'PC等',!(ipad||ios)]];
-checks.innerHTML=entries.map(([n,v,ok])=>'<div class="check '+(ok===true?'yes':ok===false?'no':'unknown')+'">'+(ok===true?'✓':ok===false?'!':'?')+' '+n+'：'+v+'</div>').join('');
+const browser=/Edg\//.test(ua)?'Edge':/Chrome\//.test(ua)?'Chrome':/Firefox\//.test(ua)?'Firefox':/Safari\//.test(ua)?'Safari':'その他';\nconst entries=[['WebGL2',webgl?'対応':'非対応',webgl],['JSPI',jspi?'APIを検出':'未検出',jspi],['端末メモリ情報',memory===null?'取得不可':memory+'GB（概算値）',null],['ブラウザ',browser+'（'+(android?'Android':ipad||ios?'iOS':'その他')+'）',null],['安全な接続',isSecureContext?'HTTPS/安全なコンテキスト':'安全な接続ではない',isSecureContext],['省データ設定',navigator.connection?.saveData?'データセーバーON':'情報なし/通常',null]];
+checks.innerHTML=entries.map(([n,v,ok])=>'<div class="check '+(ok===true?'yes':ok===false?'no':'unknown')+'"><span aria-hidden="true">'+(ok===true?'✓':ok===false?'!':'?')+'</span> '+n+'：'+v+'</div>').join('');
 if(ipad||ios){status.textContent='iPhone・iPad：wasmdroidは現在未対応です。';launch.setAttribute('aria-disabled','true');launch.addEventListener('click',e=>e.preventDefault());}
 else if(!webgl||!jspi){status.textContent='必要なブラウザ機能をすべて検出できませんでした。対応ブラウザ・公式要件を確認してください。';}
-else if(memory!==null&&memory<4){status.textContent='ブラウザが報告する端末メモリが少なめです。起動できない可能性があります。';}
+else if(!isSecureContext){status.textContent='安全な接続ではないため、一部機能が制限される可能性があります。HTTPSで開いてください。';}
 else{status.textContent='基本機能を検出しました。実際の起動・メモリ余力・ゲーム互換性は別途確認が必要です。';}
 const errors={
 black:['KG-ERR-001','画面が真っ黒','WebGL2やJSPIの非対応、GPU初期化失敗、メモリ不足などが考えられます。','対応ブラウザで開き直し、不要なタブを閉じてください。PCではブラウザのGPU/ハードウェアアクセラレーション設定も確認します。'],
@@ -126,7 +126,7 @@ save:['KG-ERR-007','セッションを保存できない','保存機能の非対
 other:['KG-ERR-005','原因を特定できない','このページはwasmdroid内部のログを取得できません。','表示されたエラー文、端末、OS、ブラウザ情報を控え、公式Issueで確認してください。']
 };
 document.querySelectorAll('[data-error]').forEach(b=>b.addEventListener('click',()=>{const e=errors[b.dataset.error],box=document.getElementById('errorDetail');box.innerHTML='<div class="error-code">'+e[0]+'</div><strong>'+e[1]+'</strong><p><b>考えられる原因：</b>'+e[2]+'</p><p><b>対処：</b>'+e[3]+'</p>';box.classList.add('show');}));
-document.getElementById('theme').addEventListener('click',()=>document.documentElement.classList.toggle('light'));
+const themeButton=document.getElementById('theme');\ntry{if(localStorage.getItem('kag-theme')==='light')document.documentElement.classList.add('light');}catch{}\nthemeButton.addEventListener('click',()=>{const light=document.documentElement.classList.toggle('light');try{localStorage.setItem('kag-theme',light?'light':'dark');}catch{}});
 const en=document.getElementById('lang');en.addEventListener('click',()=>{const on=en.dataset.on!=='1';en.dataset.on=on?'1':'0';en.textContent=on?'日本語':'EN';document.documentElement.lang=on?'en':'ja';document.querySelector('.hero h1').innerHTML=on?'Android games,<br>in your browser.':'Androidゲームを、<br>ブラウザで。';document.querySelector('.hero p').textContent=on?'A community launcher for trying APKs in a browser-based Android environment powered by wasmdroid. Compatibility is not guaranteed.':'wasmdroidを利用してブラウザ内のAndroid環境を起動し、対応するAPKを試すためのランチャーです。Androidのインストールや実行を保証するものではありません。';});
 })();
 </script>
