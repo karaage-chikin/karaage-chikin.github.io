@@ -25,7 +25,10 @@ a{color:#bdc7ff}
 <body>
 <main>
 <header class="brand"><div class="logo">K</div><div><strong>Karaage Android Game</strong><small>ANDROID GAME IN YOUR BROWSER</small></div></header>
-<section class="hero"><div class="eyebrow">BROWSER ANDROID LAB</div><h1>Androidゲームを、<br>ブラウザで。</h1><p>APKを選んで、ブラウザ上のAndroid環境で動かすためのスマホ向けランチャーです。</p></section>
+<section class="hero"><div class="eyebrow">BROWSER ANDROID LAB</div><h1>Androidゲームを、<br>ブラウザで。</h1><p>AndroidスマホとiPadで同じページを使えるランチャーです。実際のAPK実行は、端末とブラウザの対応状況によって異なります。</p></section>
+<section class="card">
+<h2>対応状況</h2><p class="sub" id="deviceStatus" aria-live="polite">端末の対応状況を確認しています…</p><div class="warning" id="deviceNotice">wasmdroidは現在iPadOSに対応していません。iPad対応は別の実行方式が必要です。</div>
+</section>
 <section class="card">
 <h2>1. APKファイルを選択</h2><p class="sub">ファイルはこのページから外部サーバーへ送信しません。</p>
 <label class="drop" for="apk"><div class="symbol">📦</div><strong>APKを選択する</strong><span>.apk ファイルに対応</span></label>
@@ -41,7 +44,7 @@ a{color:#bdc7ff}
 <div class="step"><div class="num">2</div><div><b>Android実行環境を開く</b><span>wasmdroidの画面が別タブで開きます。</span></div></div>
 <div class="step"><div class="num">3</div><div><b>Android画面でAPKをインストール</b><span>APK-Installから同じファイルを選択します。</span></div></div>
 </div>
-<div class="warning">対応状況：AndroidスマホではChromeが推奨されています。十分な空きメモリが必要で、ARM64対応アプリのみ動作します。すべてのゲーム・GPU機能・オンライン機能が使えるわけではありません。</div>
+<div class="warning">AndroidスマホではChromeが対象です。wasmdroidはiPad・iPhoneに未対応です。起動には大きな空きメモリが必要で、ARM64対応アプリのみ動作します。すべてのゲーム・GPU機能・オンライン機能が使えるわけではありません。</div>
 </section>
 <section class="card">
 <h2>動作環境</h2><p class="sub">無料で利用できる構成を目指しています。</p>
@@ -57,6 +60,15 @@ a{color:#bdc7ff}
 const picker=document.getElementById('apk');
 const info=document.getElementById('fileInfo');
 const openBtn=document.getElementById('openBtn');
+const deviceStatus=document.getElementById('deviceStatus');
+const deviceNotice=document.getElementById('deviceNotice');
+const ua=navigator.userAgent||'';
+const isIPad=/iPad/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/Android/i.test(ua);
+const isIOS=/iPhone|iPod/.test(ua);
+if(isIPad||isIOS){deviceStatus.textContent='この端末：iPad / iPhone — APK実行は現在未対応';deviceNotice.textContent='iPadOS・iOSではwasmdroidを起動できません。iPad対応の実行エンジンはまだ組み込まれていません。APKを選択しても実行されません。';}
+else if(isAndroid){deviceStatus.textContent='この端末：Android — Chromeでの利用を推奨';deviceNotice.textContent='AndroidスマホではChromeが対象です。端末の空きメモリとアプリのARM64対応が必要です。';}
+else{deviceStatus.textContent='この端末：PC等 — Chrome / Edge / Firefox / Operaが対象';deviceNotice.textContent='PCブラウザは対応対象ですが、約3GB前後のタブメモリが必要になる場合があります。';}
 let selected=null;
 picker.addEventListener('change',()=>{
  selected=picker.files&&picker.files[0]||null;
@@ -71,6 +83,7 @@ picker.addEventListener('change',()=>{
 });
 openBtn.addEventListener('click',()=>{
  if(!selected)return;
+ if(isIPad||isIOS){deviceStatus.textContent='このiPadではまだ実行できません。APKは端末内で選択されただけで、送信・実行されていません。';return;}
  window.open('https://wasmdroid.dev/','_blank','noopener,noreferrer');
 });
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
