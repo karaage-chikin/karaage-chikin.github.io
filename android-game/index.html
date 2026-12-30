@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10131b">
+<meta name="description" content="Karaage Android Game - Androidゲームをブラウザで試すためのランチャー">
+<title>Karaage Android Game</title>
+<style>
+:root{color-scheme:dark;--bg:#0c1018;--panel:#151c29;--line:#293449;--text:#f3f6fc;--muted:#9eabc0;--accent:#8b9cff;--good:#78d6ad}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#27345a 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100svh}
+main{width:min(100% - 28px,560px);margin:auto;padding:28px 0 44px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:26px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#9aa8ff,#596de0);display:grid;place-items:center;color:#101426;font-weight:900;font-size:20px}.brand small{display:block;color:var(--muted);letter-spacing:.12em;font-size:10px}.brand strong{font-size:17px;letter-spacing:.01em}
+.hero{margin:24px 0 22px}.eyebrow{color:#aebaff;font-size:12px;font-weight:700;letter-spacing:.13em}.hero h1{font-size:clamp(28px,8vw,40px);line-height:1.16;margin:9px 0 12px}.hero p{color:var(--muted);margin:0}
+.card{background:linear-gradient(180deg,#192233,#131a26);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 14px 40px #0003}.card h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
+.drop{border:1.5px dashed #596b91;border-radius:16px;padding:23px 14px;text-align:center;background:#111a2a}.drop .symbol{font-size:30px;line-height:1.2}.drop strong{display:block;margin:8px 0 2px}.drop span{font-size:12px;color:var(--muted)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.btn{width:100%;border:0;border-radius:14px;padding:14px 16px;font:700 15px system-ui;cursor:pointer;background:linear-gradient(135deg,#a5b0ff,#7485f5);color:#101426;margin-top:14px}.btn.secondary{background:#28354d;color:#eef2ff;border:1px solid #3a4b6c}.btn:disabled{opacity:.4;cursor:not-allowed}
+.file{display:none;margin-top:13px;padding:12px;border-radius:12px;background:#0e1724;border:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}.file.show{display:block}.file b{display:block;color:var(--good)}.notice{font-size:12px;color:var(--muted);margin:12px 2px 0}
+.steps{display:grid;gap:13px;margin-top:16px}.step{display:flex;gap:12px;align-items:flex-start}.num{flex:0 0 27px;height:27px;border-radius:9px;background:#293653;color:#c6ceff;display:grid;place-items:center;font-weight:800;font-size:12px}.step b{display:block;font-size:14px}.step span{display:block;color:var(--muted);font-size:12px}
+.warning{border-left:3px solid #e0b56a;padding:10px 12px;background:#241f17;border-radius:0 10px 10px 0;color:#e7d4b2;font-size:12px;margin-top:15px}
+footer{text-align:center;color:#75829a;font-size:11px;padding:12px}
+a{color:#bdc7ff}
+</style>
+</head>
+<body>
+<main>
+<header class="brand"><div class="logo">K</div><div><strong>Karaage Android Game</strong><small>ANDROID GAME IN YOUR BROWSER</small></div></header>
+<section class="hero"><div class="eyebrow">BROWSER ANDROID LAB</div><h1>Androidゲームを、<br>ブラウザで。</h1><p>APKを選んで、ブラウザ上のAndroid環境で動かすためのスマホ向けランチャーです。</p></section>
+<section class="card">
+<h2>1. APKファイルを選択</h2><p class="sub">ファイルはこのページから外部サーバーへ送信しません。</p>
+<label class="drop" for="apk"><div class="symbol">📦</div><strong>APKを選択する</strong><span>.apk ファイルに対応</span></label>
+<input id="apk" type="file" accept=".apk,application/vnd.android.package-archive">
+<div class="file" id="fileInfo" aria-live="polite"></div>
+<button class="btn" id="openBtn" disabled>2. Android実行環境を開く</button>
+<p class="notice">次の画面でも同じAPKを選び直す必要があります。ブラウザの安全制限により、このページから別サイトへAPKを自動転送することはできません。</p>
+</section>
+<section class="card">
+<h2>起動方法</h2><p class="sub">現在は既存のWebAssembly Android環境を利用する試験版です。</p>
+<div class="steps">
+<div class="step"><div class="num">1</div><div><b>このページでAPKを選ぶ</b><span>ファイル名とサイズを確認します。</span></div></div>
+<div class="step"><div class="num">2</div><div><b>Android実行環境を開く</b><span>wasmdroidの画面が別タブで開きます。</span></div></div>
+<div class="step"><div class="num">3</div><div><b>Android画面でAPKをインストール</b><span>APK-Installから同じファイルを選択します。</span></div></div>
+</div>
+<div class="warning">対応状況：AndroidスマホではChromeが推奨されています。十分な空きメモリが必要で、ARM64対応アプリのみ動作します。すべてのゲーム・GPU機能・オンライン機能が使えるわけではありません。</div>
+</section>
+<section class="card">
+<h2>動作環境</h2><p class="sub">無料で利用できる構成を目指しています。</p>
+<div class="steps">
+<div class="step"><div class="num">✓</div><div><b>端末内で実行</b><span>クラウド上にゲーム画面を配信する方式ではありません。</span></div></div>
+<div class="step"><div class="num">✓</div><div><b>APKをサーバー保存しない</b><span>選択したファイルの情報だけをこのページ内に表示します。</span></div></div>
+<div class="step"><div class="num">!</div><div><b>試験版</b><span>自動インポート・ゲームごとの保存・完全な互換性は未実装です。</span></div></div>
+</div>
+</section>
+<footer>Karaage Android Game · Prototype v0.1.0</footer>
+</main>
+<script>
+const picker=document.getElementById('apk');
+const info=document.getElementById('fileInfo');
+const openBtn=document.getElementById('openBtn');
+let selected=null;
+picker.addEventListener('change',()=>{
+ selected=picker.files&&picker.files[0]||null;
+ if(!selected){info.classList.remove('show');openBtn.disabled=true;return;}
+ if(!selected.name.toLowerCase().endsWith('.apk')){
+  info.classList.add('show');info.textContent='APKファイル（.apk）を選択してください。';openBtn.disabled=true;selected=null;return;
+ }
+ const mb=(selected.size/1024/1024).toFixed(1);
+ info.classList.add('show');
+ info.innerHTML='<b>選択済み</b>'+escapeHtml(selected.name)+'<br>'+mb+' MB';
+ openBtn.disabled=false;
+});
+openBtn.addEventListener('click',()=>{
+ if(!selected)return;
+ window.open('https://wasmdroid.dev/','_blank','noopener,noreferrer');
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body>
+</html>
